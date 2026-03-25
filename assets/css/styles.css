@@ -1,0 +1,65 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Layout para que el footer SIEMPRE quede bien */
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: linear-gradient(135deg, #fceff9, #e0c3fc, #c2e9fb);
+}
+
+/* Contenido crece */
+.main-content {
+    flex: 1;
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+}
+
+/* Título */
+h1 {
+    color: #6c5ce7;
+}
+
+/* Tarjetas */
+.card-sim {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Canvas */
+canvas {
+    display: block;
+    margin: auto;
+    background: #ffffff;
+    border-radius: 15px;
+}
+
+/* Slider */
+input[type="range"] {
+    width: 50%;
+    accent-color: #d291ff;
+}
+
+/* FOOTER PERFECTAMENTE CENTRADO */
+footer {
+    text-align: center;
+    padding: 15px;
+    width: 100%;
+
+    background: linear-gradient(90deg, #a18cd1, #fbc2eb);
+
+    font-weight: 500;
+}

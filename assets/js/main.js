@@ -1,130 +1,68 @@
-const canvas = document.getElementById("canvas");
-let ctx = canvas.getContext("2d");
+let anim1;
 
+function initMove(N, canvasId){
 
-//Obtiene las dimensiones de la pantalla actual
-const window_height = window.innerHeight/2;
-const window_width = window.innerWidth/2;
+    cancelAnimationFrame(anim1);
 
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext("2d");
 
-canvas.height = window_height;
-canvas.width = window_width;
+    const w = canvas.width;
+    const h = canvas.height;
 
+    let circles = [];
 
-canvas.style.background = "#ff8";
-
-
-class Circle {
-
-    constructor(x, y, radius, color, text, speed) {
-
-        this.posX = x;
-        this.posY = y;
-        this.radius = radius;
-        this.color = color;
-        this.text = text;
-        this.speed = speed;
-        this.dx = 1 * this.speed;
-        this.dy = 1 * this.speed;
-
+    function randomColor(){
+        return `hsl(${Math.random()*360},70%,80%)`;
     }
 
-
-    draw(context) {
-
-        context.beginPath();
-        context.strokeStyle = this.color;
-        context.textAlign = "center";
-
-        context.textBaseline = "middle";
-
-        context.font = "20px Arial";
-
-        context.fillText(this.text, this.posX, this.posY);
-
-
-        context.lineWidth = 2;
-
-        context.arc(this.posX, this.posY, this.radius, 0, Math.PI * 2, false);
-
-        context.stroke();
-
-        context.closePath();
-
+    for(let i=0;i<N;i++){
+        circles.push({
+            x: Math.random()*w,
+            y: Math.random()*h,
+            r: 15,
+            dx:(Math.random()*2-1)*0.8,
+            dy:(Math.random()*2-1)*0.8,
+            color: randomColor(),
+            id: i+1
+        });
     }
 
+    function draw(c){
+        ctx.beginPath();
+        ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
 
-    update(context) {
+        let g = ctx.createRadialGradient(
+            c.x-5,c.y-5,5,
+            c.x,c.y,c.r
+        );
 
-        this.draw(context);
+        g.addColorStop(0,"#ffffffaa");
+        g.addColorStop(1,c.color);
 
+        ctx.fillStyle=g;
+        ctx.fill();
 
-        if ((this.posX + this.radius) > window_width) {
-
-            this.dx = -this.dx;
-
-        }
-
-
-        if ((this.posX - this.radius) < 0) {
-
-            this.dx = -this.dx;
-
-        }
-
-
-        if ((this.posY - this.radius) < 0) {
-
-            this.dy = -this.dy;
-
-        }
-
-
-        if ((this.posY + this.radius) > window_height) {
-
-            this.dy = -this.dy;
-
-        }
-
-
-        this.posX += this.dx;
-
-        this.posY += this.dy;
-
+        ctx.fillStyle="#333";
+        ctx.textAlign="center";
+        ctx.textBaseline="middle";
+        ctx.fillText(c.id,c.x,c.y);
     }
 
+    function animate(){
+        anim1=requestAnimationFrame(animate);
+        ctx.clearRect(0,0,w,h);
 
+        circles.forEach(c=>{
+            if(c.x+c.r>w||c.x-c.r<0) c.dx*=-1;
+            if(c.y+c.r>h||c.y-c.r<0) c.dy*=-1;
+
+            c.x+=c.dx;
+            c.y+=c.dy;
+
+            draw(c);
+        });
+    }
+
+    animate();
 }
-
-
-let randomX = Math.random() * window_width;
-
-let randomY = Math.random() * window_height;
-
-let randomRadius = Math.floor(Math.random() * 100 + 30);
-
-
-let miCirculo = new Circle(100, 100, 50, "blue", "1", 3);
-
-let miCirculo2 = new Circle(450, 150, 80, "blue", "2", 3);
-
-
-miCirculo.draw(ctx);
-
-miCirculo2.draw(ctx);
-
-
-let updateCircle = function () {
-
-    requestAnimationFrame(updateCircle);
-
-    ctx.clearRect(0, 0, window_width, window_height);
-
-    miCirculo.update(ctx);
-
-    miCirculo2.update(ctx);
-
-};
-
-
-updateCircle();
